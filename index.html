@@ -105,6 +105,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .ctrl button:hover{border-color:var(--fg)}
 .body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;margin-top:28px}
 .body.in>*{animation:rise .5s var(--ease) both}
+.body.one{display:block;max-width:640px}
+.body.one>.hl{margin-top:28px}
+.body.one>.stats+.skills,.body.one>.stats+.hl{margin-top:30px}
+.body.one>:first-child{margin-top:0}
+.body.one>*:nth-child(2){animation-delay:.06s}.body.one>*:nth-child(3){animation-delay:.12s}.body.one>*:nth-child(4){animation-delay:.18s}
 .stats{display:flex;gap:30px;flex-wrap:wrap}
 .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:54px;line-height:1;font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:var(--muted)}
@@ -514,9 +519,12 @@ function fill(i){
     const story = x.story ? `<div class="story"><small>Anecdote</small><q>${esc(x.story)}</q></div>`
       : x.prompt ? `<div class="story todo"><small>Anecdote · to add</small>${esc(x.prompt)}</div>` : "";
     const stats = x.stats||[], resp = x.resp||[];
-    body.innerHTML = `<div class="body in">
-      <div>${stats.length?`<div class="stats">${stats.map(s=>`<div class="stat"><b data-v="${+s.v||0}" data-s="${esc(s.s||"")}">0</b><span>${esc(s.l)}</span></div>`).join("")}</div>`:`<p class="label" style="margin-top:8px">${esc(x.kind)}</p>`}${extrasHTML(x)}</div>
-      <div>${x.hl?`<div class="hl" style="margin-top:0"><small>Highlight</small>${esc(x.hl)}</div>`:""}${story}</div></div>`;
+    body.innerHTML = `<div class="body one in">
+      ${stats.length?`<div class="stats">${stats.map(s=>`<div class="stat"><b data-v="${+s.v||0}" data-s="${esc(s.s||"")}">0</b><span>${esc(s.l)}</span></div>`).join("")}</div>`:""}
+      ${extrasHTML({...x, tools:null})}
+      ${x.hl?`<div class="hl"><small>Highlight</small>${esc(x.hl)}</div>`:""}${story}
+      ${toolsHTML(x)}
+    </div>`;
     body.querySelectorAll(".stat b").forEach(count);
     bindExtras(x);
     body.querySelectorAll(".gallery button").forEach(b=>b.onclick=()=>{
