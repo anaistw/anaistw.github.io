@@ -214,7 +214,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .cv-out span{font-size:18px;max-width:16em}
 .visit.big{margin-top:44px;padding:14px 24px;font-size:16px}
 ::view-transition-group(case-cover){animation-duration:.7s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
-.cvview{position:fixed;inset:0;z-index:70;overflow:auto;overscroll-behavior:contain;display:flex;justify-content:center;align-items:flex-start;
+.cvview{position:fixed;inset:0;z-index:70;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:24px;justify-content:flex-start;align-items:center;
   padding:calc(72px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
   background:color-mix(in srgb, var(--bg) 86%, transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:fade .35s var(--ease) both}
 .cvview img{display:block;width:min(820px,100%);height:auto;border-radius:10px;background:#fff;border:1px solid var(--faint);box-shadow:0 40px 90px -40px rgba(0,0,0,.45);animation:rise .55s var(--ease) both}
@@ -316,7 +316,8 @@ footer{margin-top:64px;display:flex;justify-content:space-between;gap:12px;flex-
 
 <div class="cvview" id="cvView" hidden role="dialog" aria-modal="true" aria-label="CV">
   <button type="button" class="case-close" id="cvClose" aria-label="Close CV">✕</button>
-  <img src="cv/cv-2026.jpg" alt="Anaïs Tinez, CV 2026" loading="lazy">
+  <img src="cv/cv-2026-1.jpg" alt="Anaïs Tinez, CV 2026, page 1" loading="lazy">
+  <img src="cv/cv-2026-2.jpg" alt="Anaïs Tinez, CV 2026, page 2" loading="lazy">
 </div>
 
 <div class="case" id="caseView" hidden role="dialog" aria-modal="true" aria-labelledby="caseTitle">
