@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anaïs Tinez · Portfolio</title>
+<meta name="description" content="Anaïs Tinez: communication with a builder's mindset. Working towards product marketing, AI strategy and marketing engineering. Copenhagen.">
+<meta property="og:title" content="Anaïs Tinez · Portfolio">
+<meta property="og:description" content="Communication, with a builder's mindset. Experience, work in progress and case studies.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap">
+</head>
+<body>
+<style>
+/* Layout: front page is only a short hero and a curved carousel of glass icons; tapping an icon morphs it into a detail sheet. Case studies live on their own view (#case-studies). One accent, lots of air. */
+:root{
+  --bg:#FAFAF8; --fg:#151515; --muted:#6E6D68; --faint:#E6E5E1; --card:#FFFFFF; --accent:#D8336F; --soft:#F8E4EC;
+  --serif:"Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#0E0E0F; --fg:#F1F0EC; --muted:#9B9993; --faint:#26262A; --card:#18181B; --accent:#FF79AC; --soft:#3A1E2A; color-scheme:dark } }
+:root[data-theme="dark"]{ --bg:#0E0E0F; --fg:#F1F0EC; --muted:#9B9993; --faint:#26262A; --card:#18181B; --accent:#FF79AC; --soft:#3A1E2A; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding-block:26px 56px;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px;flex-wrap:wrap}
+nav a{color:var(--fg);text-decoration:none}
+.name{font-weight:600}
+.links{display:flex;gap:22px;align-items:center}
+.links a{color:var(--muted);transition:color .3s var(--ease)}
+.links a:hover,.links a[aria-current="page"]{color:var(--fg)}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+.live i{width:7px;height:7px;border-radius:50%;background:#2FB67C}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* front page */
+.hero{padding:64px 0 8px;text-align:center}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.6vw,68px);line-height:1;letter-spacing:-.02em;margin:0 auto;max-width:15em;text-wrap:balance}
+.hero h1 em{color:var(--accent)}
+.hero p{margin:16px auto 0;font-size:17px;color:var(--muted);max-width:none;white-space:nowrap}
+@media (max-width:760px){.hero p{white-space:normal;max-width:32em}}
+.stage{position:relative;height:400px;margin:8px calc(50% - 50vw) 0;perspective:1200px;overflow:hidden;cursor:grab;touch-action:pan-y;outline:none}
+.stage:active{cursor:grabbing}
+.stage:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.ring{position:absolute;inset:0;transform-style:preserve-3d}
+.card{position:absolute;left:50%;top:50%;width:260px;height:300px;margin:-150px 0 0 -130px;display:flex;flex-direction:column;align-items:center;justify-content:center;will-change:transform,opacity;user-select:none;cursor:pointer}
+.under{margin-top:22px;text-align:center;font-size:16px;color:var(--muted);line-height:1.3}
+.under b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;color:var(--fg);margin-bottom:4px;text-wrap:balance}
+.under .when{display:block;font-size:13px;color:var(--muted);margin-top:6px;opacity:.85;font-variant-numeric:tabular-nums}
+.foot{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:-6px}
+.hint{font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:8px}
+.dots button{width:7px;height:7px;padding:0;border-radius:99px;border:0;background:var(--faint);cursor:pointer;transition:width .45s var(--ease),background .45s var(--ease)}
+.dots button[aria-current="true"]{width:26px;background:var(--fg)}
+
+/* glass tile */
+.tile{position:relative;width:132px;flex:none;aspect-ratio:1;border-radius:32px;--on:#17171B;
+  background:
+    radial-gradient(120% 75% at 18% 0%, rgba(255,255,255,.95) 0, rgba(255,255,255,0) 55%),
+    radial-gradient(90% 70% at 88% 100%, color-mix(in srgb, var(--c2) 60%, transparent) 0, transparent 70%),
+    radial-gradient(80% 60% at 8% 92%, color-mix(in srgb, var(--c1) 38%, transparent) 0, transparent 70%),
+    linear-gradient(160deg, color-mix(in srgb, var(--tint) 88%, #fff), var(--tint));
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.95), inset 0 -18px 36px rgba(255,255,255,.45), inset 0 0 0 1.5px rgba(255,255,255,.6), 0 34px 56px -30px var(--c1)}
+.tile.dark{
+  background:
+    radial-gradient(120% 70% at 18% 0%, rgba(255,255,255,.28) 0, rgba(255,255,255,0) 55%),
+    radial-gradient(90% 70% at 88% 100%, color-mix(in srgb, var(--c2) 70%, transparent) 0, transparent 70%),
+    radial-gradient(80% 60% at 8% 92%, color-mix(in srgb, var(--c1) 45%, transparent) 0, transparent 70%),
+    linear-gradient(160deg, color-mix(in srgb, var(--tint) 80%, #fff), var(--tint));
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.45), inset 0 -18px 36px rgba(255,255,255,.08), inset 0 0 0 1.5px rgba(255,255,255,.22), 0 34px 56px -30px var(--c1)}
+.tile::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(from 210deg, #fff, var(--c1), #FFD3EC, #C9F2FF, var(--c2), #FFF6C8, #fff);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.85}
+.tile::after{content:"";position:absolute;left:9%;right:9%;top:3%;height:34%;border-radius:999px/70%;pointer-events:none;background:linear-gradient(to bottom, rgba(255,255,255,.75), rgba(255,255,255,0));opacity:.65}
+.tile.dark::after{opacity:.22}
+.tile .mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:68%;max-height:46%;object-fit:contain;pointer-events:none;
+  filter:drop-shadow(0 10px 14px color-mix(in srgb, var(--c1) 45%, transparent)) drop-shadow(0 1px 0 rgba(255,255,255,.55))}
+.tile .spin{position:absolute;inset:24%;border-radius:50%;background:conic-gradient(#FF79AC,#FFD84D,#5EE0B0,#5AA9FF,#B48CFF,#FF79AC);
+  -webkit-mask:radial-gradient(circle, transparent 53%, #000 55%);mask:radial-gradient(circle, transparent 53%, #000 55%);animation:spin 7s linear infinite;filter:drop-shadow(0 8px 12px rgba(180,140,255,.45))}
+.tile .spin::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(160deg, rgba(255,255,255,.7), rgba(255,255,255,0) 50%)}
+.tile .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:30px;color:var(--on)}
+.tile.dark .ini{color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:50;display:grid;place-items:center;
+  padding:max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))}
+.backdrop{position:absolute;inset:0;background:color-mix(in srgb, var(--bg) 72%, transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);animation:fade .4s var(--ease) both}
+.panel{position:relative;width:min(780px,100%);max-height:100%;overflow:auto;background:var(--card);border:1px solid var(--faint);border-radius:28px;padding:30px 32px 32px;box-shadow:0 40px 90px -40px rgba(0,0,0,.35);animation:rise .55s var(--ease) both}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.ph{display:flex;align-items:center;gap:18px}
+.ph .tile{width:84px;border-radius:22px}
+.ph h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,42px);line-height:1.02;margin:0}
+.ph .sub{color:var(--muted);font-size:15px;margin-top:4px}
+.ctrl{position:absolute;top:18px;right:18px;display:flex;gap:6px}
+.ctrl button{width:38px;height:38px;border-radius:50%;border:1px solid var(--faint);background:var(--card);color:var(--fg);font-size:16px;cursor:pointer;transition:border-color .3s var(--ease)}
+.ctrl button:hover{border-color:var(--fg)}
+.body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;margin-top:28px}
+.body.in>*{animation:rise .5s var(--ease) both}
+.stats{display:flex;gap:30px;flex-wrap:wrap}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:54px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.resp{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.resp li{padding-left:22px;position:relative}
+.resp li::before{content:"";position:absolute;left:0;top:.8em;width:10px;height:1px;background:var(--fg)}
+.hl{margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--soft)}
+.hl small,.story small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.story{margin-top:18px}
+.story q{font-family:var(--sans);font-style:normal;font-size:16px;line-height:1.6;quotes:none}
+.story.todo{border:1px dashed var(--faint);border-radius:14px;padding:14px 16px;color:var(--muted)}
+.story.todo small{color:var(--muted)}
+.projects{display:grid;gap:12px;margin-top:26px}
+.proj{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px;border:1px solid var(--faint);border-radius:18px}
+.proj .tile{width:56px;border-radius:16px}
+.plogo{display:block;width:56px;height:56px;object-fit:cover}
+.proj .tile .ini{font-size:18px}
+.proj b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1;display:block}
+.proj span{font-size:14px;color:var(--muted)}
+.visit{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap;transition:transform .3s var(--ease)}
+.visit:hover{transform:translateX(3px)}
+.visit.off{background:none;color:var(--muted);border:1px dashed var(--faint)}
+.gallery{position:relative;height:250px;margin-top:34px}
+.gallery button{position:absolute;top:0;left:0;width:170px;height:212px;padding:0;border:1px solid var(--faint);border-radius:14px;overflow:hidden;background:var(--card);cursor:zoom-in;
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.45);z-index:calc(3 - var(--i));
+  transform:translate(calc(var(--i) * 26px), calc(var(--i) * 8px)) rotate(calc((var(--i) - 1) * 4deg));transition:transform .65s var(--ease), box-shadow .4s var(--ease)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.gallery:hover button,.gallery:focus-within button{transform:translate(calc(var(--i) * 64px), 0) rotate(calc((var(--i) - 1) * 3deg))}
+.gallery button:hover,.gallery button:focus-visible{z-index:5;transform:translate(calc(var(--i) * 64px), -8px) rotate(0deg) scale(1.05);box-shadow:0 26px 50px -22px rgba(0,0,0,.5)}
+.gcap{font-size:13px;color:var(--muted);margin-top:4px}
+.skills{margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{border:1px solid var(--faint);background:var(--card);color:var(--muted);font:500 13px var(--sans);padding:6px 11px;border-radius:999px;cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.chips button:hover{border-color:var(--fg);color:var(--fg)}
+.chips button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.skill-pts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:15px;min-height:112px}
+.skill-pts li{padding-left:18px;position:relative;animation:rise .45s var(--ease) both}
+.skill-pts li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.tools{margin-top:24px}
+.toolrow{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap}
+.tool{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;line-height:1.25;color:var(--muted);max-width:76px;text-align:center}
+.tool .tile{width:48px;border-radius:14px}
+.tool .tile .ini{font-size:20px;font-family:var(--sans);font-weight:600}
+.gallery-empty{margin-top:34px;border:1px dashed var(--faint);border-radius:16px;padding:22px 18px;color:var(--muted);font-size:14px;min-height:150px;display:grid;align-content:center}
+.gallery-empty small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.zoom{position:absolute;inset:0;z-index:5;display:grid;place-items:center;align-content:center;padding:24px;cursor:zoom-out;background:color-mix(in srgb, var(--bg) 86%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:fade .3s var(--ease) both}
+.zoom img{max-width:min(920px,100%);max-height:78vh;border-radius:16px;box-shadow:0 40px 90px -40px rgba(0,0,0,.5);animation:rise .45s var(--ease) both}
+.zoom p{margin:14px 0 0;color:var(--muted);font-size:14px;text-align:center}
+@media (max-width:760px){.gallery{height:230px}.gallery button{width:150px;height:188px}.gallery:hover button,.gallery:focus-within button{transform:translate(calc(var(--i) * 56px), 0) rotate(calc((var(--i) - 1) * 3deg))}}
+::view-transition-group(hero-tile){animation-duration:.6s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+
+/* case studies */
+.cases-head{padding:56px 0 28px}
+.cases-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,60px);line-height:1;margin:10px 0 10px}
+.cases-head p{color:var(--muted);margin:0;max-width:34em}
+.work{position:relative}
+.row{border-bottom:1px solid var(--faint)}
+.row:first-of-type{border-top:1px solid var(--faint)}
+.row button{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:baseline;background:none;border:0;color:var(--fg);text-align:left;padding:22px 0;cursor:pointer}
+.row .n{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row .t{font-family:var(--serif);font-size:clamp(24px,3vw,36px);line-height:1.1;transition:transform .5s var(--ease),color .3s}
+.row .tag{font-size:13px;color:var(--muted);white-space:nowrap}
+.row button:hover .t,.row.open .t{transform:translateX(10px)}
+.row button:hover .t{color:var(--accent)}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.row.open .more{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.more p{margin:0 0 24px 64px;max-width:38em;color:var(--muted)}
+.peek{position:absolute;left:0;top:0;width:200px;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--faint);box-shadow:0 24px 50px -22px rgba(0,0,0,.35);pointer-events:none;opacity:0;transform:translate(-50%,-112%) scale(.9) rotate(-2deg);transition:opacity .3s var(--ease),transform .45s var(--ease);z-index:3}
+.peek.show{opacity:1;transform:translate(-50%,-116%) scale(1) rotate(-2deg)}
+.peek img{display:block;width:100%;height:130px;object-fit:cover}
+.peek span{display:block;padding:10px 12px;font-size:13px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:28px}
+.ccard{display:block;text-align:left;background:none;border:0;padding:0;color:var(--fg);cursor:pointer;position:relative}
+.cimg{border-radius:22px;overflow:hidden;border:1px solid var(--faint);aspect-ratio:16/9;background:var(--card)}
+.cimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.ccard:hover .cimg img{transform:scale(1.035)}
+.cmeta{display:flex;flex-direction:column;margin-top:14px}
+.ctitle{font-family:var(--serif);font-size:32px;line-height:1.1}
+.ctag{font-size:14px;color:var(--muted)}
+.copen{display:inline-block;margin-top:8px;font-size:14px;font-weight:500;transition:transform .4s var(--ease),color .3s}
+.ccard:hover .copen{transform:translateX(6px);color:var(--accent)}
+.cmore{grid-column:1/-1;color:var(--muted);font-size:14px;margin:4px 0 0}
+.case{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;overscroll-behavior:contain}
+.case-close{position:fixed;top:calc(16px + env(safe-area-inset-top, 0px));right:calc(16px + env(safe-area-inset-right, 0px));z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--faint);background:var(--card);color:var(--fg);font-size:16px;cursor:pointer}
+.cv-hero{max-width:1080px;margin:0 auto;padding:72px max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px))}
+.cv-cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:24px;border:1px solid var(--faint)}
+.cv-body{max-width:720px;margin:0 auto;padding:44px max(20px, env(safe-area-inset-right, 0px)) 96px max(20px, env(safe-area-inset-left, 0px))}
+.cv-body>*{animation:rise .8s var(--ease) both}
+.cv-body>*:nth-child(1){animation-delay:.15s}.cv-body>*:nth-child(2){animation-delay:.2s}.cv-body>*:nth-child(3){animation-delay:.25s}.cv-body>*:nth-child(4){animation-delay:.32s}.cv-body>*:nth-child(5){animation-delay:.4s}.cv-body>*:nth-child(n+6){animation-delay:.48s}
+.cv-body h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,80px);line-height:1;margin:10px 0 12px}
+.cv-lede{font-size:20px;color:var(--muted);margin:0}
+.cv-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:36px 0 12px;padding:22px 0;border-top:1px solid var(--faint);border-bottom:1px solid var(--faint)}
+.cv-facts dt{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cv-facts dd{margin:4px 0 0;font-size:15px}
+.cv-body section{margin-top:44px}
+.cv-body h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 10px}
+.cv-body p{margin:0}
+.cv-steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.cv-steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;font-size:17px}
+.cv-steps li::before{content:counter(s,decimal-leading-zero);font-size:13px;color:var(--accent);padding-top:3px;font-variant-numeric:tabular-nums}
+.cv-deck{display:block;width:100%;border-radius:16px;border:1px solid var(--faint);margin-top:6px}
+.cv-names{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.cv-names span{font-size:13px;border:1px solid var(--faint);border-radius:999px;padding:5px 11px;color:var(--muted)}
+.cv-out{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.cv-out b{font-family:var(--serif);font-weight:400;font-size:96px;line-height:1;color:var(--accent)}
+.cv-out span{font-size:18px;max-width:16em}
+.visit.big{margin-top:44px;padding:14px 24px;font-size:16px}
+::view-transition-group(case-cover){animation-duration:.7s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+.cvview{position:fixed;inset:0;z-index:70;overflow:auto;overscroll-behavior:contain;display:flex;justify-content:center;align-items:flex-start;
+  padding:calc(72px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
+  background:color-mix(in srgb, var(--bg) 86%, transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:fade .35s var(--ease) both}
+.cvview img{display:block;width:min(820px,100%);height:auto;border-radius:10px;background:#fff;border:1px solid var(--faint);box-shadow:0 40px 90px -40px rgba(0,0,0,.45);animation:rise .55s var(--ease) both}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}
+.flinks a{color:var(--muted);text-decoration:none;transition:color .3s var(--ease)}
+.flinks a:hover{color:var(--fg)}
+.ctrl .editbtn{width:auto;padding:0 16px;border-radius:999px;font:500 14px var(--sans)}
+.ctrl .editbtn[hidden]{display:none}
+.eform{display:grid;gap:18px;margin-top:26px}
+.eform label{display:grid;gap:6px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.eform label small{font-weight:400;letter-spacing:0;text-transform:none;font-size:12px}
+.eform input,.eform textarea{font:400 15px/1.5 var(--sans);color:var(--fg);background:var(--bg);border:1px solid var(--faint);border-radius:12px;padding:10px 12px;width:100%;resize:vertical;letter-spacing:0;text-transform:none}
+.eform input:focus,.eform textarea:focus{outline:none;border-color:var(--accent)}
+.erow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.eactions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.eactions button{font:500 15px var(--sans);padding:10px 20px;border-radius:999px;cursor:pointer;border:1px solid var(--faint);background:var(--card);color:var(--fg)}
+.eactions button.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.estatus{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.erow{grid-template-columns:minmax(0,1fr)}}
+footer{margin-top:64px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+
+@media (max-width:760px){
+  .links{gap:14px}
+  .live{display:none}
+  .hero{padding:44px 0 4px}
+  .stage{height:330px}
+  .card{width:200px;height:250px;margin:-125px 0 0 -100px}
+  .card .tile{width:104px;border-radius:26px}
+  .under b{font-size:26px}.under{font-size:14px}
+  .panel{padding:24px 20px 24px;border-radius:22px}
+  .ph .tile{width:64px;border-radius:18px}
+  .ctrl{top:12px;right:12px}
+  .body{grid-template-columns:minmax(0,1fr);gap:24px}
+  .stat b{font-size:44px}
+  .proj{grid-template-columns:44px minmax(0,1fr)}
+  .proj .tile{width:44px;border-radius:13px}
+  .plogo{width:44px;height:44px}
+  .proj .visit{grid-column:1/-1;justify-self:start}
+  .row button{grid-template-columns:32px minmax(0,1fr)}
+  .row .tag{display:none}
+  .more p{margin-left:48px}
+  .peek{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,::view-transition-group(hero-tile){animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+
+<div class="wrap">
+  <nav>
+    <a class="name" href="#">Anaïs Tinez</a>
+    <div class="links">
+      <a href="#" id="navWork">Work</a>
+      <a href="#case-studies" id="navCases">Case studies</a>
+      <span class="live"><i></i>Copenhagen · open to roles</span>
+    </div>
+  </nav>
+
+  <main id="home">
+    <header class="hero">
+      <h1>Communication, with a <em>builder's</em> mindset.</h1>
+      <p>Working towards product marketing, AI strategy and marketing engineering.</p>
+    </header>
+    <div class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="My work, newest first. Drag, or use the arrow keys, and press Enter to open">
+      <div class="ring" id="ring"></div>
+    </div>
+    <div class="foot">
+      <span class="hint">Tap an icon to open</span>
+      <div class="dots" id="dots"></div>
+    </div>
+  </main>
+
+  <main id="cases" hidden>
+    <header class="cases-head">
+      <p class="label">Case studies</p>
+      <h1>Case studies and mock-ups</h1>
+      <p>Added as I make them.</p>
+    </header>
+    <section class="cgrid" id="cgrid"></section>
+  </main>
+
+  <footer><span>Anaïs Tinez · 2026</span><span class="flinks"><a href="https://www.linkedin.com/in/ana%C3%AFs-tinez/" target="_blank" rel="noopener">LinkedIn</a><a href="#" id="cvLink" role="button">CV</a></span></footer>
+</div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="backdrop" id="backdrop"></div>
+  <div class="panel" id="panel">
+    <div class="ctrl">
+      <button type="button" id="sPrev" aria-label="Previous">←</button>
+      <button type="button" id="sNext" aria-label="Next">→</button>
+      <button type="button" id="sEdit" class="editbtn" hidden>Edit</button>
+      <button type="button" id="sClose" aria-label="Close">✕</button>
+    </div>
+    <div class="ph"><div class="tile" id="sheetTile"></div><div><h2 id="sheetTitle"></h2><div class="sub" id="sheetSub"></div></div></div>
+    <div id="sheetBody"></div>
+  </div>
+  <div class="zoom" id="zoom" hidden><div><img id="zoomImg" alt=""><p id="zoomCap"></p></div></div>
+</div>
+
+<div class="cvview" id="cvView" hidden role="dialog" aria-modal="true" aria-label="CV">
+  <button type="button" class="case-close" id="cvClose" aria-label="Close CV">✕</button>
+  <img src="cv/cv-2026.jpg" alt="Anaïs Tinez, CV 2026" loading="lazy">
+</div>
+
+<div class="case" id="caseView" hidden role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+  <button type="button" class="case-close" id="caseClose" aria-label="Close case study">✕</button>
+  <div id="caseInner"></div>
+</div>
+
+<script>
+const ITEMS = [
+  {wip:true, co:"Work in progress", role:"What I'm building now", tint:"#F6F2FF", c1:"#B48CFF", c2:"#FFC4E1"},
+  {co:"Cluj Startups", role:"Marketing Associate", kind:"Startup community, Cluj", mark:"img/logo-clujstartups.png", need:"A few of your Startup News carousels or event photos.", dark:true, tint:"#141619", c1:"#3EE6B0", c2:"#1C7A64",
+   stats:[{v:1,s:"K+",l:"people reached"}],
+   resp:["Ran two recurring formats: Startup of the Week and weekly posts","Wrote hot takes on the startup scene","Created content around community events"],
+   skills:{
+     "Content & marketing":["Ran Startup of the Week, a recurring startup spotlight","Wrote short, clear posts about local founders and their businesses","Wrote hot takes on the startup scene"],
+     "Community":["Covered community events","Told founders' stories from my side"],
+     "Systems":["Built two repeatable formats: Startup of the Week and weekly posts","Added hot takes as a third, more personal format"]
+   },
+   tools:["Canva","LinkedIn","CapCut","Meta Business Suite"],
+   hl:"Built two repeatable content formats for a startup community, reaching around 1K+ people."},
+  {co:"COHO", role:"Marketing Intern", kind:"The Content House", mark:"img/logo-coho.png", tint:"#EEF1FF", c1:"#2340FF", c2:"#A9B8FF",
+   stats:[{v:20,s:"+",l:"content ideas worked on"},{v:3,l:"leads brought in"},{v:1,l:"B2B LinkedIn launch"}],
+   resp:["Ran content on TikTok, Instagram and LinkedIn, from pre-production to post","Supported the LinkedIn launch of B2B initiatives","Generated invites and leads, and welcomed new members","Edited video and presented performance data to improve results"],
+   skills:{
+     "Content & marketing":["Created engaging content","Wrote clearly and persuasively","Planned content and strategy","Shaped brand voice and storytelling"],
+     "Communication":["Communicated across teams","Shared updates and ideas","Presented with confidence"],
+     "Project management":["Planned and prioritised","Managed timelines and deadlines","Coordinated tasks and meetings"],
+     "Collaboration":["Worked in a diverse team","Gave and received feedback","Built strong relationships"],
+     "Leadership":["Took initiative","Kept a calm presence"],
+     "Operations":["Generated invites and leads","Welcomed members so things ran smoothly","Kept an eye on detail"],
+     "Data & analytics":["Analysed data to find insights","Tracked metrics and KPIs","Used data to inform decisions"],
+     "Problem solving":["Found root problems","Came up with creative solutions","Adapted and pivoted quickly"]
+   },
+   tools:["Notion","Canva","Claude","CapCut"],
+   hl:"Brought in 3 leads and supported a B2B launch on LinkedIn.",
+   story:"The 3 leads came from LinkedIn. I posted a lot about my work and EGC, and people reached out."},
+  {co:"The Common Ones", role:"Community Developer", kind:"Impact-driven programme", mark:"img/logo-commonones.png", gallery:[{src:"img/common-wanted.jpg",cap:"Hackathon poster"},{src:"img/common-green.jpg",cap:"Green ventures panel talk"},{src:"img/common-hackathon.jpg",cap:"Hackathon mapping"}], tint:"#F1F7EE", c1:"#6CC05A", c2:"#BFE8B4",
+   stats:[{v:20,s:"+",l:"posts published"},{v:3,l:"partner organisations"}],
+   resp:["Created social content to promote the programme","Raised views, interaction rate and click-throughs","Ran content, participant engagement and logistics for a hackathon"],
+   skills:{
+     "Content & marketing":["Created 20+ social posts for the programme","Promoted workshops and events","Raised views, interaction rate and click-throughs"],
+     "Events & community":["Ran participant engagement for a hackathon","Coordinated the challenge design and logistics","Prepared and moderated a green ventures talk"],
+     "Partnerships":["Worked with Fashion Revolution","Worked with We Are Entrepreneurs","Worked with Circularity Centre Denmark"],
+     "Problem solving":["Helped run a lab on the problem and solution tree"]
+   },
+   tools:["Canva","Meta Business Suite","Luma","Eventbrite","Billetto"],
+   hl:"Prepared a green ventures talk from A to Z and moderated it with two founders.",
+   story:"Luis, the founder, needed to meet the requirements to apply for more EU funding. One event was still missing from the 10-lesson cohort, so I decided to lead it myself."},
+  {co:"TechBBQ", role:"Program Curator & Stage Manager", kind:"Tech conference", mark:"img/logo-techbbq.png", gallery:[{src:"img/techbbq.jpg",cap:"Speaker template, used by the volunteer team"},{src:"img/techbbq-2.jpg",cap:"Speaker template, second stage"}], dark:true, tint:"#1C1A1A", c1:"#F7931E", c2:"#E8203A",
+   stats:[{v:80,s:"+",l:"speakers"},{v:100,s:"+",l:"attendees"},{v:2,l:"days"}],
+   resp:["Curated speakers and wrote the tech stage synopses","Coordinated communication and logistics with every speaker","Ran scheduling and on-site coordination"],
+   skills:{
+     "Event management":["Managed a 2-day event for 100+ attendees","Oversaw logistics, scheduling and on-site coordination"],
+     "Curation":["Curated speakers","Drafted the tech stage synopses"],
+     "Communication":["Coordinated communication with 80+ speakers","Kept volunteers in sync"],
+     "Problem solving":["Made a speaker template so the team could put names to faces"]
+   },
+   tools:["Office 365"],
+   hl:"Ran a two-day stage programme with more than 80 speakers.",
+   story:"My first time running a two-day event. Remembering 80 names is hard, so I made a speaker template, and the whole volunteer team ended up using it."},
+  {co:"CBS AI", role:"Marketing Manager, volunteer", kind:"Student society at CBS", mark:"img/logo-cbs.png", gallery:[{src:"img/cbs-ai.jpg",cap:"Student Society Day visual"},{src:"img/cbs-ai-speakers.jpg",cap:"Event visuals with Accenture"}], tint:"#EEF2FA", c1:"#4A6FB5", c2:"#B3C4E8",
+   stats:[],
+   resp:["Designed visuals for social media and events","Promoted the society at Student Society Day","Created event visuals for a talk with Accenture on the AI marketing shift"],
+   skills:{
+     "Design":["Designed visuals for social media","Designed event visuals"],
+     "Marketing":["Promoted the society at Student Society Day","Promoted a talk with Accenture"],
+     "Communication":["Turned complex AI topics into clear, insightful points","Raised participation in a short time, even as the last team to be briefed"]
+   },
+   tools:["Canva","Procreate"],
+   hl:"Designed the visuals for an event with Accenture.",
+   story:"The first time I came, I thought I'd need to give 15 hours a week. It was actually one."},
+  {co:"Cartel Copenhagen", role:"Business Developer Intern", kind:"Fashion brand", mark:"img/logo-cartel.png", gallery:[{src:"img/cartel.jpg",cap:"Campaign visual"},{src:"img/cartel-2.jpg",cap:"Campaign visual"}], dark:true, tint:"#1430D8", c1:"#3D5BFF", c2:"#9DB0FF",
+   stats:[{v:10,s:"+",l:"marketing meetings"}],
+   resp:["Joined meetings on social media analytics and campaigns","Supported events, giveaways, sales and photoshoots","Created visuals for campaigns"],
+   skills:{
+     "Marketing":["Joined 10+ meetings on social analytics and campaigns","Created visuals for campaigns"],
+     "Events & sales":["Supported events and giveaways","Supported sales and photoshoots"],
+     "Data & analytics":["Followed social media analytics for campaigns"]
+   },
+   tools:["Canva","Shopify","Meta Business Suite"],
+   hl:"Created campaign visuals for the brand.",
+   story:"I joined photoshoots and events and saw behind the scenes of making social content for the first time. I hadn't realised how much preparation it takes."}
+];
+const PROJECTS = [
+  {n:"Instagram", mark:"img/glyph-instagram.png", ini:"IG", tint:"#E1306C", c1:"#F77737", c2:"#833AB4", dark:true, line:"Building in public. Best reel so far: 3,641 views.", url:"https://www.instagram.com/anais_tiwi/", link:"Visit Instagram"},
+  {n:"IDK", ini:"idk", tint:"#FFF1E8", c1:"#FF7A59", c2:"#FFD0BD", line:"My career app, live in testing. 5 user interviews.", url:"https://idk-app.expo.app", link:"Try IDK"},
+  {n:"GitHub", mark:"img/glyph-github.png", ini:"GH", tint:"#1B1B1F", c1:"#8B8B99", c2:"#3A3A44", dark:true, line:"Small marketing tools I build with AI.", url:"https://github.com/anaistw", link:"Visit GitHub"},
+  {n:"Substack", mark:"img/glyph-substack.png", ini:"S", tint:"#FF6719", c1:"#FFB37A", c2:"#C2410C", dark:true, line:"Opinions on random things happening in my life.", url:"https://substack.com/@anaistiwi", link:"Read on Substack"}
+];
+const WORK = [
+  {t:"Eighty speakers, two days, one template", tag:"Events · TechBBQ", img:"img/techbbq.jpg", m:"80+ speakers coordinated", d:"Remembering names is hard. A shared speaker template kept every volunteer in sync."},
+  {t:"Hosting a green ventures talk from A to Z", tag:"Community · The Common Ones", img:"img/common-green.jpg", m:"2 founders, 1 moderated panel", d:"Prepared the talk, briefed the founders and moderated the discussion for an impact-driven programme."},
+  {t:"Matching three creators to three brand voices", tag:"Influencer strategy · VOCAST", img:"img/vocast.jpg", m:"3 influencers selected", d:"Studied each brand's strategy and tone, then matched it with influencers whose personality already fits. Presented brand by brand."},
+  {t:"Designing for an AI society", tag:"Design · CBS AI", img:"img/cbs-ai-speakers.jpg", m:"Event with Accenture", d:"Social and event visuals for a student AI society, including a talk on the AI marketing shift."},
+  {t:"Five conversations that changed a product", tag:"Research · IDK", img:"img/idk.jpg", m:"5 interviews, 1 new positioning", d:"What graduates said moved my app from a general career buddy to graduates who can't land their first job."}
+];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+
+function tileHTML(x){
+  if(x.wip) return `<span class="spin"></span>`;
+  if(x.mark) return `<img class="mark" src="${x.mark}" alt="" draggable="false">`;
+  return `<span class="ini">${x.ini}</span>`;
+}
+function paintTile(el,x,extra){
+  el.className = "tile"+(x.dark?" dark":"")+(extra||"");
+  el.style.setProperty("--tint",x.tint); el.style.setProperty("--c1",x.c1); el.style.setProperty("--c2",x.c2);
+  el.innerHTML = tileHTML(x);
+}
+
+const DATES = {
+  "Work in progress":"Sep 2026 – now",
+  "Cluj Startups":"Sep 2026 – Dec 2026",
+  "COHO":"Dec 2025 – Apr 2026",
+  "The Common Ones":"Jun 2025 – Nov 2025",
+  "TechBBQ":"May 2025 – Sep 2025",
+  "CBS AI":"Sep 2025 – Dec 2025",
+  "Cartel Copenhagen":"Feb 2024 – Jul 2024"
+};
+ITEMS.forEach(x=>{ if(DATES[x.co]) x.dates=DATES[x.co]; });
+const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const startOf=x=>{ const m=(x.dates||"").match(/^(\w{3}) (\d{4})/); return m ? +m[2]*12+MON[m[1]] : -1; };
+ITEMS.sort((a,b)=> a.wip ? -1 : b.wip ? 1 : startOf(b)-startOf(a));
+
+/* carousel */
+const ring=$("ring"), stage=$("stage"), dotsEl=$("dots");
+const cards = ITEMS.map((x,i)=>{
+  const c=document.createElement("div"); c.className="card";
+  const t=document.createElement("div"); paintTile(t,x);
+  c.appendChild(t);
+  c.insertAdjacentHTML("beforeend",`<div class="under"><b>${x.co}</b>${x.role}${x.dates?`<span class="when">${x.dates}</span>`:""}</div>`);
+  c.addEventListener("click",()=>{ if(!moved){ go(i); open(i); } });
+  ring.appendChild(c);
+  const d=document.createElement("button"); d.type="button"; d.setAttribute("aria-label",x.co); d.onclick=()=>go(i); dotsEl.appendChild(d);
+  return c;
+});
+let pos=0, target=0, active=0, raf=null;
+const geo=()=> innerWidth<760 ? {R:560, th:30} : {R:980, th:19};
+function frame(){
+  pos += (target-pos)*(reduce?1:.1);
+  if(Math.abs(target-pos)<.0005) pos=target;
+  const {R,th}=geo();
+  cards.forEach((c,i)=>{
+    const a=(pos-i)*th, aa=Math.abs(a);
+    if(aa>85){c.style.visibility="hidden";return}
+    c.style.visibility="visible";
+    c.style.transform=`translateZ(${R}px) rotateY(${a}deg) translateZ(${-R}px)`;
+    c.style.opacity=(1-Math.min(aa/85,1)*.8).toFixed(3);
+    c.style.zIndex=String(200-Math.round(aa));
+  });
+  raf = pos!==target ? requestAnimationFrame(frame) : null;
+}
+function kick(){ if(!raf) raf=requestAnimationFrame(frame) }
+function go(i){
+  active=Math.max(0,Math.min(ITEMS.length-1,i)); target=active; kick();
+  [...dotsEl.children].forEach((d,k)=>d.setAttribute("aria-current",k===active));
+}
+let drag=null, moved=false;
+stage.addEventListener("pointerdown",e=>{drag={x:e.clientX,t:target}; moved=false});
+stage.addEventListener("pointermove",e=>{
+  if(!drag) return; const dx=e.clientX-drag.x;
+  if(Math.abs(dx)>5 && !moved){ moved=true; stage.setPointerCapture(e.pointerId); }
+  if(!moved) return;
+  const w = innerWidth<760 ? 210 : 300;
+  let t = drag.t - dx/w; if(t<0) t*=.35; if(t>ITEMS.length-1) t=ITEMS.length-1+(t-ITEMS.length+1)*.35;
+  target=t; kick();
+});
+stage.addEventListener("pointerup",()=>{ if(!drag) return; drag=null; if(moved) go(Math.round(target)); setTimeout(()=>moved=false,0); });
+stage.addEventListener("pointercancel",()=>{ drag=null; go(Math.round(target)); });
+stage.addEventListener("wheel",e=>{ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){ e.preventDefault(); target=Math.max(0,Math.min(ITEMS.length-1,target+e.deltaX/400)); kick(); clearTimeout(stage._w); stage._w=setTimeout(()=>go(Math.round(target)),140);} },{passive:false});
+stage.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"){e.preventDefault();go(active+1)}
+  if(e.key==="ArrowLeft"){e.preventDefault();go(active-1)}
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();open(active)}
+});
+addEventListener("resize",kick);
+go(0); frame();
+
+/* sheet */
+const sheet=$("sheet"), sheetTile=$("sheetTile"), body=$("sheetBody");
+let openIdx=-1;
+function fill(i){
+  const x=ITEMS[i]; openIdx=i; editing=false;
+  $("sEdit").hidden = !canEditContent || !!x.wip;
+  paintTile(sheetTile,x);
+  $("sheetTitle").textContent = x.wip ? "Work in progress" : x.role;
+  $("sheetSub").textContent = x.wip ? `What I'm building right now, alongside job hunting${x.dates?` · ${x.dates}`:""}` : `${x.co} · ${x.kind}${x.dates?` · ${x.dates}`:""}`;
+  if(x.wip){
+    body.innerHTML = `<div class="projects">${PROJECTS.map((p,k)=>`
+      <div class="proj">${p.img?`<img class="plogo" src="${p.img}" alt="${p.n} logo" style="border-radius:${p.r}">`:`<div class="tile" data-p="${k}"></div>`}<div><b>${p.n}</b><span>${p.line}</span></div>
+      ${p.url?`<a class="visit" href="${p.url}" target="_blank" rel="noopener">${p.link} ↗</a>`:`<span class="visit off">${p.link} · link to add</span>`}</div>`).join("")}</div>`;
+    body.querySelectorAll("[data-p]").forEach(t=>paintTile(t,PROJECTS[+t.dataset.p]));
+  } else {
+    const story = x.story ? `<div class="story"><small>Anecdote</small><q>${esc(x.story)}</q></div>`
+      : x.prompt ? `<div class="story todo"><small>Anecdote · to add</small>${esc(x.prompt)}</div>` : "";
+    const stats = x.stats||[], resp = x.resp||[];
+    body.innerHTML = `<div class="body in">
+      <div>${stats.length?`<div class="stats">${stats.map(s=>`<div class="stat"><b data-v="${+s.v||0}" data-s="${esc(s.s||"")}">0</b><span>${esc(s.l)}</span></div>`).join("")}</div>`:`<p class="label" style="margin-top:8px">${esc(x.kind)}</p>`}${extrasHTML(x)}</div>
+      <div>${x.hl?`<div class="hl" style="margin-top:0"><small>Highlight</small>${esc(x.hl)}</div>`:""}${story}</div></div>`;
+    body.querySelectorAll(".stat b").forEach(count);
+    bindExtras(x);
+    body.querySelectorAll(".gallery button").forEach(b=>b.onclick=()=>{
+      const g=x.gallery[+b.dataset.g]; $("zoomImg").src=g.src; $("zoomImg").alt=g.cap; $("zoomCap").textContent=g.cap; $("zoom").hidden=false;
+    });
+  }
+}
+function galleryHTML(x){
+  if(x.gallery && x.gallery.length){
+    const g=x.gallery.slice(0,3);
+    return `<div class="gallery">${g.map((p,k)=>`<button type="button" data-g="${k}" style="--i:${k}" aria-label="Open ${p.cap}"><img src="${p.src}" alt="" loading="lazy"></button>`).join("")}</div>
+      <div class="gcap">${g.length} visual${g.length>1?"s":""} · hover to spread, tap to open</div>`;
+  }
+  if(x.need) return `<div class="gallery-empty"><small>Visuals to add</small>${x.need}</div>`;
+  return "";
+}
+$("zoom").onclick=()=>{$("zoom").hidden=true};
+const TOOLS = {
+  Notion:{ini:"N", tint:"#F4F3EF", c1:"#9B9A94", c2:"#E2E0D9"},
+  Canva:{ini:"C", tint:"#E8F8FF", c1:"#00C4CC", c2:"#B58CFF"},
+  Claude:{ini:"✳", tint:"#FBEDE7", c1:"#D97757", c2:"#F2B8A0"},
+  CapCut:{ini:"✂", tint:"#1A1A1D", c1:"#8A8A95", c2:"#3A3A44", dark:true},
+  "Office 365":{ini:"O", tint:"#FFF0EA", c1:"#D83B01", c2:"#F7B9A0"},
+  Procreate:{ini:"P", tint:"#1A1A1F", c1:"#6E6EFF", c2:"#2B2B5A", dark:true},
+  "Meta Business Suite":{ini:"∞", tint:"#E8F0FF", c1:"#0866FF", c2:"#9CC1FF"},
+  Shopify:{ini:"S", tint:"#EEF8E6", c1:"#5E8E3E", c2:"#B8DCA0"},
+  LinkedIn:{ini:"in", tint:"#E6F0FA", c1:"#0A66C2", c2:"#9FC4EA"},
+  Eventino:{ini:"E", tint:"#F2EEFF", c1:"#7A5CFA", c2:"#C9BBFF"},
+  Luma:{ini:"L", tint:"#FFF0F6", c1:"#F25AA6", c2:"#FFC0DD"},
+  Eventbrite:{ini:"e", tint:"#FFEFEA", c1:"#F05537", c2:"#FFC1B2"},
+  Billetto:{ini:"B", tint:"#E9F8F5", c1:"#1FA38A", c2:"#A8E3D7"}
+};
+function extrasHTML(x){
+  let h="";
+  if(x.skills){
+    const names=Object.keys(x.skills);
+    if(!names.length) return h + toolsHTML(x);
+    h+=`<div class="skills"><p class="label">Skills used</p><div class="chips" role="group" aria-label="Skills">${names.map((n,k)=>`<button type="button" aria-pressed="${k===0}" data-k="${esc(n)}">${esc(n)}</button>`).join("")}</div><ul class="skill-pts"></ul></div>`;
+  }
+  return h + toolsHTML(x);
+}
+function toolsHTML(x){
+  if(!x.tools || !x.tools.length) return "";
+  return `<div class="tools"><p class="label">Tools</p><div class="toolrow">${x.tools.map(t=>`<div class="tool"><div class="tile" data-t="${esc(t)}"></div>${esc(t)}</div>`).join("")}</div></div>`;
+  return h;
+}
+function bindExtras(x){
+  body.querySelectorAll("[data-t]").forEach(el=>{ const n=el.dataset.t; paintTile(el, TOOLS[n] || {ini:(n[0]||"?").toUpperCase(), tint:"#F1F0EC", c1:"#9B9993", c2:"#E6E5E1"}); });
+  const chips=body.querySelectorAll(".chips button"); if(!chips.length) return;
+  const list=body.querySelector(".skill-pts");
+  const pick=n=>{ chips.forEach(b=>b.setAttribute("aria-pressed", b.dataset.k===n)); list.innerHTML=(x.skills[n]||[]).map((p,k)=>`<li style="animation-delay:${k*60}ms">${esc(p)}</li>`).join(""); };
+  chips.forEach(b=>b.onclick=()=>pick(b.dataset.k));
+  pick(Object.keys(x.skills)[0]);
+}
+function count(el){
+  const v=+el.dataset.v, s=el.dataset.s, t0=performance.now(), dur=reduce?0:1000;
+  if(!dur){el.textContent=v+s;return}
+  (function f(t){const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,4); el.textContent=Math.round(v*e)+s; if(p<1) requestAnimationFrame(f)})(t0);
+}
+function open(i){
+  const t=cards[i].querySelector(".tile");
+  const show=()=>{ t.style.viewTransitionName=""; fill(i); sheet.hidden=false; sheetTile.style.viewTransitionName="hero-tile"; document.body.classList.add("locked"); };
+  if(document.startViewTransition && !reduce){ t.style.viewTransitionName="hero-tile"; document.startViewTransition(show).finished.finally(()=>$("sClose").focus()); }
+  else { show(); $("sClose").focus(); }
+}
+function close(){
+  if(sheet.hidden) return;
+  const t=cards[openIdx].querySelector(".tile");
+  const hide=()=>{ sheetTile.style.viewTransitionName=""; sheet.hidden=true; document.body.classList.remove("locked"); t.style.viewTransitionName="hero-tile"; };
+  if(document.startViewTransition && !reduce){ go(openIdx); const vt=document.startViewTransition(hide); vt.finished.finally(()=>{t.style.viewTransitionName=""; stage.focus({preventScroll:true});}); }
+  else { hide(); t.style.viewTransitionName=""; stage.focus({preventScroll:true}); }
+}
+function step(d){
+  const n=Math.max(0,Math.min(ITEMS.length-1,openIdx+d)); if(n===openIdx) return;
+  go(n); fill(n);
+}
+$("sClose").onclick=close; $("backdrop").onclick=close;
+$("sPrev").onclick=()=>step(-1); $("sNext").onclick=()=>step(1);
+addEventListener("keydown",e=>{
+  if(sheet.hidden) return;
+  if(e.key==="Escape"){ if(!$("zoom").hidden){ $("zoom").hidden=true; return; } close(); }
+  if(!$("zoom").hidden) return;
+  if(e.key==="ArrowRight") step(1);
+  if(e.key==="ArrowLeft") step(-1);
+});
+
+/* edit mode: saved content lives in db at content/jobs, only editors can write */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+const FIELDS=["role","kind","stats","resp","hl","story","skills","tools"];
+let contentDoc=null, overrides={"CBS AI": {"hl": "Promoted AI workshops with consulting firms, which taught me a lot in prompting, co-pilot and working with AI.", "kind": "Student society at CBS", "resp": ["Designed visuals for social media and events", "Promoted the society at Student Society Day", "Created event visuals for a talk with Accenture on the AI marketing shift"], "role": "Marketing Manager, volunteer", "skills": {"Communication": ["Turned complex AI topics into clear, insightful points.", "Raised participation in a short time, even as the last team to be briefed."], "Design": ["Designed visuals for social media.", "Designed event visuals."], "Marketing": ["Promoted the society at Student Society Day.", "Promoted a talk with Accenture."]}, "stats": [], "story": "", "tools": ["Canva", "Procreate"]}, "COHO": {"hl": "The 1 lead came from LinkedIn. I posted a lot about my work and EGC, and people reached out.", "kind": "The Content House", "resp": ["Ran content on TikTok, Instagram and LinkedIn, from pre-production to post", "Supported the LinkedIn launch of B2B initiatives", "Generated invites and leads, and welcomed new members", "Edited video and presented performance data to improve results"], "role": "Marketing Intern", "skills": {"Communication": ["Shared updates and ideas on Trello.", "Presented with confidence once a week."], "Content & marketing": ["Created engaging content.", "Wrote clearly and persuasively.", "Planned content and strategy.", "Shaped brand voice and storytelling."], "Data & analytics": ["Analysed data to find insights."], "Operations": ["Generated invites and leads.", "Welcomed members so things ran smoothly.", "Kept an eye on detail."], "Problem solving": ["Came up with creative solutions.", "Adapted and pivoted quickly."], "Project management": ["Planned and prioritised.", "Managed timelines and deadlines."]}, "stats": [{"l": "content ideas worked on", "s": "+", "v": 20}, {"l": "lead brought in", "s": "", "v": 1}, {"l": "B2B LinkedIn launch", "s": "", "v": 1}], "story": "", "tools": ["Notion", "Canva", "Claude", "CapCut", "Trello"]}, "Cartel Copenhagen": {"hl": "I joined photoshoots and events and saw behind the scenes of making social content for the first time. I hadn't realised how much preparation it takes.", "kind": "Fashion brand", "resp": ["Joined meetings on social media analytics and campaigns", "Supported events, giveaways, sales and photoshoots", "Created visuals for campaigns"], "role": "Business Developer Intern", "skills": {"Data & analytics": ["Followed social media analytics for campaigns."], "Events & sales": ["Supported events and giveaways.", "Supported sales and photoshoots."], "Marketing": ["Joined 10+ meetings on social analytics and campaigns.", "Created visuals for campaigns."]}, "stats": [{"l": "marketing meetings", "s": "+", "v": 10}], "story": "", "tools": ["Canva", "Shopify", "Meta Business Suite"]}, "Cluj Startups": {"hl": "Built two repeatable content formats for a startup community, reaching around 1K+ people & +354 Followers since September.", "kind": "Startup community, Cluj", "resp": ["Ran two recurring formats: Startup of the Week and Weekly posts", "Created a hot takes series for founders.", "Created content around community events."], "role": "Marketing Associate", "skills": {"Community": ["Covered community events such as Angel Investors Events/Fireside chats/Workshops.", "Networking."], "Content & marketing": ["Ran Startup of the Week, a recurring startup spotlight.", "Wrote short, clear posts about local founders and their businesses.", "Wrote hot takes on the startup scene."], "Systems": ["Built two repeatable formats.", "Automated tasks to focus on creative outputs."]}, "stats": [{"l": "people reached per post.", "s": "K+", "v": 1}], "story": "", "tools": ["Canva", "LinkedIn", "CapCut", "Meta Business Suite"]}, "TechBBQ": {"hl": "Ran a two-day stage programme with more than 80 speakers.", "kind": "Tech conference", "resp": ["Curated speakers and wrote the tech stage synopses", "Coordinated communication and logistics with every speaker", "Ran scheduling and on-site coordination"], "role": "Program Curator & Stage Manager", "skills": {"Communication": ["Coordinated communication with 80+ speakers.", "Kept volunteers in sync."], "Curation": ["Curated speakers.", "Drafted the tech stage synopses."], "Event management": ["Managed a 2-day event for 100+ attendees.", "Oversaw logistics, scheduling and on-site coordination."], "Problem solving": ["Made a speaker template so the team could put names to faces."]}, "stats": [{"l": "speakers", "s": "+", "v": 80}, {"l": "attendees", "s": "+", "v": 100}, {"l": "days", "s": "", "v": 2}, {"l": "months project", "s": "", "v": 3}], "story": "", "tools": ["Office 365"]}, "The Common Ones": {"hl": "Prepared a green ventures talk from A to Z and moderated it with two founders.", "kind": "Impact-driven programme", "resp": ["Created social content to promote the programme", "Raised views, interaction rate and click-throughs", "Ran content, participant engagement and logistics for a hackathon"], "role": "Community Developer", "skills": {"Content & marketing": ["Created 20+ social posts for the programme.", "Promoted workshops and events.", "Raised views, interaction rate and click-throughs."], "Events & community": ["Ran participant engagement for a hackathon.", "Coordinated the challenge design and logistics.", "Prepared and moderated a green ventures talk."], "Partnerships": ["Worked with Fashion Revolution.", "Worked with We Are Entrepreneurs.", "Worked with Circularity Centre Denmark."], "Problem solving": ["Helped run a workshop on the problem and solution tree."]}, "stats": [{"l": "posts published", "s": "+", "v": 20}, {"l": "partner organisations", "s": "", "v": 3}], "story": "", "tools": ["Canva", "Meta Business Suite", "Luma", "Eventbrite", "Billetto"]}}, canEditContent=false, editing=false;
+function applyOverrides(){
+  ITEMS.forEach((x,i)=>{
+    const o=overrides[x.co]; if(!o||x.wip) return;
+    FIELDS.forEach(f=>{ if(o[f]!==undefined) x[f]=o[f]; });
+    if(o.story!==undefined) x.prompt="";
+    const u=cards[i].querySelector(".under"); u.textContent=""; const b=document.createElement("b"); b.textContent=x.co; u.append(b, x.role);
+    if(x.dates){ const w=document.createElement("span"); w.className="when"; w.textContent=x.dates; u.append(w); }
+  });
+}
+function editForm(i){
+  const x=ITEMS[i]; editing=true; $("sEdit").hidden=true;
+  const statsTxt=(x.stats||[]).map(s=>`${s.v}${s.s||""} | ${s.l}`).join("\n");
+  const skillsTxt=Object.entries(x.skills||{}).map(([n,p])=>`${n}: ${p.join("; ")}`).join("\n");
+  body.innerHTML=`<form class="eform" id="eform">
+    <div class="erow"><label>Job title<input id="eRole" value="${esc(x.role)}"></label><label>Company line<input id="eKind" value="${esc(x.kind)}"></label></div>
+    <label>Numbers <small>one per line: number | label, e.g. 80+ | speakers</small><textarea id="eStats" rows="3">${esc(statsTxt)}</textarea></label>
+    <label>Highlight<textarea id="eHl" rows="2">${esc(x.hl||"")}</textarea></label>
+    <label>Anecdote <small>leave empty to hide it</small><textarea id="eStory" rows="3">${esc(x.story||"")}</textarea></label>
+    <label>Skills <small>one per line: Skill: point; point; point</small><textarea id="eSkills" rows="5">${esc(skillsTxt)}</textarea></label>
+    <label>Tools <small>separated by commas</small><input id="eTools" value="${esc((x.tools||[]).join(", "))}"></label>
+    <div class="eactions"><button type="submit" class="primary" id="eSave">Save</button><button type="button" id="eCancel">Cancel</button><span class="estatus" id="eStatus" aria-live="polite"></span></div>
+  </form>`;
+  $("eCancel").onclick=()=>{ editing=false; fill(i); };
+  $("eform").onsubmit=async e=>{
+    e.preventDefault();
+    const lines=id=>$(id).value.split("\n").map(s=>s.trim()).filter(Boolean);
+    const stats=lines("eStats").map(l=>{ const [a,...rest]=l.split("|"); const m=(a||"").trim().match(/^([\d.,]+)\s*(.*)$/); return m?{v:parseFloat(m[1].replace(",",".")), s:m[2].trim(), l:rest.join("|").trim()}:null; }).filter(Boolean);
+    const skills={}; lines("eSkills").forEach(l=>{ const k=l.indexOf(":"); if(k<1) return; skills[l.slice(0,k).trim()]=l.slice(k+1).split(";").map(s=>s.trim()).filter(Boolean); });
+    const patch={role:$("eRole").value.trim(), kind:$("eKind").value.trim(), stats, resp:x.resp||[], hl:$("eHl").value.trim(), story:$("eStory").value.trim(), skills, tools:$("eTools").value.split(",").map(s=>s.trim()).filter(Boolean)};
+    $("eSave").disabled=true; $("eStatus").textContent="Saving…";
+    const next={...overrides, [x.co]:patch};
+    try{
+      await contentDoc.set({items:next});
+      overrides=next; applyOverrides(); editing=false; fill(i);
+    }catch(err){
+      $("eSave").disabled=false;
+      $("eStatus").textContent = err && err.code==="quota_exceeded" ? "Couldn't save: storage is full." : "Couldn't save. Check your connection and try again.";
+    }
+  };
+  $("eRole").focus();
+}
+$("sEdit").onclick=()=>{ if(openIdx>=0) editForm(openIdx); };
+(async()=>{
+  for(let k=0; k<50 && !window.claude; k++) await new Promise(r=>setTimeout(r,100));
+  if(!window.claude) return;
+  const db = await window.claude.use("db");
+  if(!db) return;
+  contentDoc = db.doc("content/jobs");
+  contentDoc.onSnapshot(snap=>{
+    if(!snap.exists) return;
+    const d=snap.data(); overrides=(d && d.items) ? JSON.parse(JSON.stringify(d.items)) : {};
+    applyOverrides();
+    if(!sheet.hidden && !editing && openIdx>=0) fill(openIdx);
+  }, ()=>{});
+  const user = await window.claude.use("user");
+  canEditContent = !!(user && await user.canEdit());
+  if(!sheet.hidden && openIdx>=0 && !editing) $("sEdit").hidden = !canEditContent || ITEMS[openIdx].wip;
+})();
+
+/* CV: opens on the page, no download */
+const cvView=$("cvView");
+function openCV(){ cvView.hidden=false; cvView.scrollTop=0; document.body.classList.add("locked"); $("cvClose").focus(); }
+function closeCV(){ if(cvView.hidden) return; cvView.hidden=true; document.body.classList.remove("locked"); $("cvLink").focus({preventScroll:true}); }
+$("cvLink").addEventListener("click", e=>{ e.preventDefault(); openCV(); });
+$("cvClose").onclick=closeCV;
+cvView.addEventListener("click", e=>{ if(e.target===cvView) closeCV(); });
+addEventListener("keydown", e=>{ if(e.key==="Escape" && !cvView.hidden) closeCV(); });
+
+applyOverrides();
+
+/* views */
+function route(){
+  const cases = location.hash==="#case-studies";
+  if(!sheet.hidden){ sheet.hidden=true; document.body.classList.remove("locked"); }
+  const cv=document.getElementById("caseView"); if(cv && !cv.hidden){ cv.hidden=true; document.body.classList.remove("locked"); }
+  $("home").hidden=cases; $("cases").hidden=!cases;
+  $("navCases").toggleAttribute("aria-current",cases); if(cases) $("navCases").setAttribute("aria-current","page");
+  $("navWork").toggleAttribute("aria-current",!cases); if(!cases) $("navWork").setAttribute("aria-current","page");
+  if(!cases) kick();
+  scrollTo(0,0);
+}
+addEventListener("hashchange",route); route();
+
+/* case studies */
+const CASES = [
+  {id:"vocast", title:"French Style", client:"VOCAST", tag:"Mock-up case study", cover:"img/vocast-cover.jpg",
+   lede:"Effortless and chic: media research within French media.",
+   url:"https://canva.link/ijdb7kgfrigi1te",
+   facts:[["For","VOCAST"],["Type","Mock-up case study"],["Focus","Media and influencer research"],["Result","3 influencers selected"]],
+   brief:"A mock-up I made for VOCAST to show how I work: research French media and influencers, and find the voices that best reflect each brand's identity.",
+   steps:["Studied each brand's strategy","Defined its tone, here effortless and chic","Matched its needs with influencer personalities that reflect the brand"],
+   deck:"img/vocast.jpg",
+   names:["Samsøe Samsøe","Hein Studio","Camille Pidoux","Lionel Gomm","Anne-Laure Mais","Pierre Yovanovitch","Independent publications","Les Confettis","My French Country Home"],
+   outcome:{v:3,l:"influencers selected to represent brands"}}
+];
+const cgrid=$("cgrid"), caseView=$("caseView"), caseInner=$("caseInner");
+let caseOpen=-1;
+CASES.forEach((c,i)=>{
+  const b=document.createElement("button"); b.type="button"; b.className="ccard";
+  b.innerHTML=`<div class="cimg"><img src="${c.cover}" alt=""></div><div class="cmeta"><span class="ctitle">${c.title}</span><span class="ctag">${c.client} · ${c.tag}</span></div><span class="copen">Open case study →</span>`;
+  b.onclick=()=>openCase(i);
+  cgrid.appendChild(b);
+});
+cgrid.insertAdjacentHTML("beforeend",`<p class="cmore">More case studies and mock-ups coming soon.</p>`);
+function caseHTML(c){
+  return `<div class="cv-hero"><img class="cv-cover" id="cvCover" src="${c.cover}" alt="${c.title} cover"></div>
+  <article class="cv-body">
+    <p class="label">Case study · ${c.client}</p>
+    <h1 id="caseTitle">${c.title}</h1>
+    <p class="cv-lede">${c.lede}</p>
+    <dl class="cv-facts">${c.facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join("")}</dl>
+    <section><h2>The brief</h2><p>${c.brief}</p></section>
+    <section><h2>How I approached it</h2><ol class="cv-steps">${c.steps.map(s=>`<li>${s}</li>`).join("")}</ol></section>
+    <a class="visit big" href="${c.url}" target="_blank" rel="noopener">View the full case study ↗</a>
+  </article>`;
+}
+function openCase(i){
+  const img=cgrid.children[i].querySelector(".cimg img");
+  const show=()=>{ img.style.viewTransitionName=""; caseInner.innerHTML=caseHTML(CASES[i]); caseView.hidden=false; caseView.scrollTop=0; $("cvCover").style.viewTransitionName="case-cover"; document.body.classList.add("locked"); caseOpen=i;
+    caseInner.querySelectorAll(".cv-out b").forEach(el=>setTimeout(()=>count(el), reduce?0:500)); };
+  if(document.startViewTransition && !reduce){ img.style.viewTransitionName="case-cover"; document.startViewTransition(show).finished.finally(()=>$("caseClose").focus()); }
+  else { show(); $("caseClose").focus(); }
+}
+function closeCase(){
+  if(caseView.hidden) return;
+  const img=cgrid.children[caseOpen].querySelector(".cimg img"), cover=$("cvCover");
+  const hide=()=>{ if(cover) cover.style.viewTransitionName=""; caseView.hidden=true; document.body.classList.remove("locked"); img.style.viewTransitionName="case-cover"; };
+  if(document.startViewTransition && !reduce && caseView.scrollTop<200){ const vt=document.startViewTransition(hide); vt.finished.finally(()=>{img.style.viewTransitionName="";}); }
+  else { hide(); img.style.viewTransitionName=""; }
+}
+$("caseClose").onclick=closeCase;
+addEventListener("keydown",e=>{ if(e.key==="Escape" && !caseView.hidden) closeCase(); });
+</script>
+</body>
+</html>
