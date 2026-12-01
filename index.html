@@ -223,6 +223,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   padding:calc(72px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
   background:color-mix(in srgb, var(--bg) 86%, transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:fade .35s var(--ease) both}
 .cvview img{display:block;width:min(820px,100%);height:auto;border-radius:10px;background:#fff;border:1px solid var(--faint);box-shadow:0 40px 90px -40px rgba(0,0,0,.45);animation:rise .55s var(--ease) both}
+#galView{z-index:80}
+.galhead{width:min(1000px,100%);display:flex;flex-direction:column;gap:4px;animation:rise .5s var(--ease) both}
+.galhead b{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1.05}
+.galhead span{color:var(--muted);font-size:15px}
+.galgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(1000px,100%)}
+.galgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:var(--card)}
+.galgrid img:nth-child(2n){animation-delay:.08s}
+@media (max-width:640px){.galgrid{grid-template-columns:minmax(0,1fr);gap:12px}}
+button.visit{border:0;cursor:pointer;font:inherit;font-weight:500;font-size:14px}
 .flinks{display:flex;gap:18px;flex-wrap:wrap}
 .flinks a{color:var(--muted);text-decoration:none;transition:color .3s var(--ease)}
 .flinks a:hover{color:var(--fg)}
@@ -325,6 +334,21 @@ footer{margin-top:64px;display:flex;justify-content:space-between;gap:12px;flex-
   <img src="cv/cv-2026-2.jpg" alt="Anaïs Tinez, CV 2026, page 2" loading="lazy">
 </div>
 
+<div class="cvview" id="galView" hidden role="dialog" aria-modal="true" aria-label="Advent House pictures">
+  <button type="button" class="case-close" id="galClose" aria-label="Close pictures">✕</button>
+  <div class="galhead"><b>Advent House</b><span>My first digital product. The pictures from its Etsy listing.</span></div>
+  <div class="galgrid">
+    <img src="img/advent/advent-1.jpg" alt="Advent House: your own 3D advent calendar, in three house colours" loading="lazy">
+    <img src="img/advent/advent-2.jpg" alt="Day 4: your photo on the front, a café date voucher on the back" loading="lazy">
+    <img src="img/advent/advent-3.jpg" alt="Day 2: photos that bring back favourite moments" loading="lazy">
+    <img src="img/advent/advent-4.jpg" alt="Day 1: a letter behind the first door" loading="lazy">
+    <img src="img/advent/advent-5.jpg" alt="Day 5: a hot chocolate recipe for a cosy night in" loading="lazy">
+    <img src="img/advent/advent-6.jpg" alt="24 doors: coupons, games, recipes, letters and photos" loading="lazy">
+    <img src="img/advent/advent-7.jpg" alt="How it works: type your order number, make your cards, send the link" loading="lazy">
+    <img src="img/advent/advent-8.jpg" alt="Pick your house: pink and red, blue and white, or green and red" loading="lazy">
+  </div>
+</div>
+
 <div class="case" id="caseView" hidden role="dialog" aria-modal="true" aria-labelledby="caseTitle">
   <button type="button" class="case-close" id="caseClose" aria-label="Close case study">✕</button>
   <div id="caseInner"></div>
@@ -408,7 +432,7 @@ const ITEMS = [
 ];
 const PROJECTS = [
   {n:"IDK", ini:"idk", tint:"#FFF1E8", c1:"#FF7A59", c2:"#FFD0BD", line:"My career app, live in testing. 5 user interviews.", url:"https://idk-app.expo.app", link:"Try IDK"},
-  {n:"Advent House", mark:"img/advent-house.png", ini:"24", tint:"#3B1520", c1:"#F2C46B", c2:"#8E2A3A", dark:true, line:"My first digital product: a 3D advent calendar with 24 doors, made for someone you love.", url:"https://advent-house.netlify.app", link:"Open the demo"},
+  {n:"Advent House", mark:"img/advent-house.png", ini:"24", tint:"#3B1520", c1:"#F2C46B", c2:"#8E2A3A", dark:true, line:"My first digital product: a 3D advent calendar with 24 doors, made for someone you love.", gallery:true, link:"See the pictures"},
   {n:"GitHub", mark:"img/glyph-github.png", ini:"GH", tint:"#1B1B1F", c1:"#8B8B99", c2:"#3A3A44", dark:true, line:"Small marketing tools I build with AI.", url:"https://github.com/anaistw", link:"Visit GitHub"},
   {n:"Substack", mark:"img/glyph-substack.png", ini:"S", tint:"#FF6719", c1:"#FFB37A", c2:"#C2410C", dark:true, line:"Opinions on random things happening in my life.", url:"https://substack.com/@anaistiwi", link:"Read on Substack"}
 ];
@@ -513,8 +537,9 @@ function fill(i){
   if(x.wip){
     body.innerHTML = `<div class="projects">${PROJECTS.map((p,k)=>`
       <div class="proj">${p.img?`<img class="plogo" src="${p.img}" alt="${p.n} logo" style="border-radius:${p.r}">`:`<div class="tile" data-p="${k}"></div>`}<div><b>${p.n}</b><span>${p.line}</span></div>
-      ${p.url?`<a class="visit" href="${p.url}" target="_blank" rel="noopener">${p.link} ↗</a>`:`<span class="visit off">${p.link} · link to add</span>`}</div>`).join("")}</div>`;
+      ${p.url?`<a class="visit" href="${p.url}" target="_blank" rel="noopener">${p.link} ↗</a>`:p.gallery?`<button type="button" class="visit" data-gal>${p.link}</button>`:`<span class="visit off">${p.link} · link to add</span>`}</div>`).join("")}</div>`;
     body.querySelectorAll("[data-p]").forEach(t=>paintTile(t,PROJECTS[+t.dataset.p]));
+    body.querySelectorAll("[data-gal]").forEach(b=>b.onclick=openGal);
   } else {
     const story = x.story ? `<div class="story"><small>Anecdote</small><q>${esc(x.story)}</q></div>`
       : x.prompt ? `<div class="story todo"><small>Anecdote · to add</small>${esc(x.prompt)}</div>` : "";
@@ -675,6 +700,12 @@ $("sEdit").onclick=()=>{ if(openIdx>=0) editForm(openIdx); };
 })();
 
 /* CV: opens on the page, no download */
+const galView=$("galView"); let galFrom=null;
+function openGal(e){ galFrom=e&&e.currentTarget; galView.hidden=false; galView.scrollTop=0; document.body.classList.add("locked"); $("galClose").focus(); }
+function closeGal(){ if(galView.hidden) return; galView.hidden=true; if(sheet.hidden) document.body.classList.remove("locked"); if(galFrom) galFrom.focus({preventScroll:true}); }
+$("galClose").onclick=closeGal;
+galView.addEventListener("click", e=>{ if(e.target===galView) closeGal(); });
+addEventListener("keydown", e=>{ if(galView.hidden) return; if(e.key==="Escape"){ e.stopImmediatePropagation(); closeGal(); } else if(e.key.startsWith("Arrow")) e.stopImmediatePropagation(); }, true);
 const cvView=$("cvView");
 function openCV(){ cvView.hidden=false; cvView.scrollTop=0; document.body.classList.add("locked"); $("cvClose").focus(); }
 function closeCV(){ if(cvView.hidden) return; cvView.hidden=true; document.body.classList.remove("locked"); $("cvLink").focus({preventScroll:true}); }
