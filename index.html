@@ -224,13 +224,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   background:color-mix(in srgb, var(--bg) 86%, transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:fade .35s var(--ease) both}
 .cvview img{display:block;width:min(820px,100%);height:auto;border-radius:10px;background:#fff;border:1px solid var(--faint);box-shadow:0 40px 90px -40px rgba(0,0,0,.45);animation:rise .55s var(--ease) both}
 #galView{z-index:80}
-.galhead{width:min(1000px,100%);display:flex;flex-direction:column;gap:4px;animation:rise .5s var(--ease) both}
+.galtop{width:min(1000px,100%);display:flex;gap:28px;align-items:flex-end}
+.galtop video{flex:none;width:300px;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#3B1520;box-shadow:0 40px 90px -40px rgba(0,0,0,.45);animation:rise .55s var(--ease) both}
+.galhead{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-bottom:6px;animation:rise .5s var(--ease) both}
 .galhead b{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1.05}
 .galhead span{color:var(--muted);font-size:15px}
 .galgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(1000px,100%)}
 .galgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:var(--card)}
 .galgrid img:nth-child(2n){animation-delay:.08s}
-@media (max-width:640px){.galgrid{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media (max-width:640px){.galgrid{grid-template-columns:minmax(0,1fr);gap:12px}.galtop{flex-direction:column;align-items:stretch;gap:16px}.galtop video{order:2;width:min(320px,100%);align-self:center}.galhead{padding-bottom:0}}
 button.visit{border:0;cursor:pointer;font:inherit;font-weight:500;font-size:14px}
 .flinks{display:flex;gap:18px;flex-wrap:wrap}
 .flinks a{color:var(--muted);text-decoration:none;transition:color .3s var(--ease)}
@@ -336,7 +338,10 @@ footer{margin-top:64px;display:flex;justify-content:space-between;gap:12px;flex-
 
 <div class="cvview" id="galView" hidden role="dialog" aria-modal="true" aria-label="Advent House pictures">
   <button type="button" class="case-close" id="galClose" aria-label="Close pictures">✕</button>
-  <div class="galhead"><b>Advent House</b><span>My first digital product. The pictures from its Etsy listing.</span></div>
+  <div class="galtop">
+    <video id="galVideo" src="img/advent/advent-demo.mp4" poster="img/advent/advent-demo-poster.jpg" muted loop playsinline preload="none" aria-label="Advent House demo: a door opens, a present pops and a café date voucher appears"></video>
+    <div class="galhead"><b>Advent House</b><span>My first digital product. The video and pictures from its Etsy listing.</span></div>
+  </div>
   <div class="galgrid">
     <img src="img/advent/advent-1.jpg" alt="Advent House: your own 3D advent calendar, in three house colours" loading="lazy">
     <img src="img/advent/advent-2.jpg" alt="Day 4: your photo on the front, a café date voucher on the back" loading="lazy">
@@ -701,8 +706,9 @@ $("sEdit").onclick=()=>{ if(openIdx>=0) editForm(openIdx); };
 
 /* CV: opens on the page, no download */
 const galView=$("galView"); let galFrom=null;
-function openGal(e){ galFrom=e&&e.currentTarget; galView.hidden=false; galView.scrollTop=0; document.body.classList.add("locked"); $("galClose").focus(); }
-function closeGal(){ if(galView.hidden) return; galView.hidden=true; if(sheet.hidden) document.body.classList.remove("locked"); if(galFrom) galFrom.focus({preventScroll:true}); }
+function openGal(e){ galFrom=e&&e.currentTarget; galView.hidden=false; galView.scrollTop=0; document.body.classList.add("locked"); $("galClose").focus();
+  const v=$("galVideo"); if(matchMedia("(prefers-reduced-motion: reduce)").matches){ v.controls=true; v.preload="metadata"; } else { v.currentTime=0; v.play().catch(()=>{ v.controls=true; }); } }
+function closeGal(){ if(galView.hidden) return; $("galVideo").pause(); galView.hidden=true; if(sheet.hidden) document.body.classList.remove("locked"); if(galFrom) galFrom.focus({preventScroll:true}); }
 $("galClose").onclick=closeGal;
 galView.addEventListener("click", e=>{ if(e.target===galView) closeGal(); });
 addEventListener("keydown", e=>{ if(galView.hidden) return; if(e.key==="Escape"){ e.stopImmediatePropagation(); closeGal(); } else if(e.key.startsWith("Arrow")) e.stopImmediatePropagation(); }, true);
